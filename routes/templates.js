@@ -27,6 +27,12 @@ const templates = [
     description: 'Copy of the Nationwide Waste & Recycling service agreement form.',
     pages: 7,
   },
+  {
+    id: 'template-5',
+    name: 'Template 5',
+    description: 'Nationwide Waste & Recycling service agreement form with contract wording.',
+    pages: 7,
+  },
 ];
 
 // GET /api/templates — list all templates

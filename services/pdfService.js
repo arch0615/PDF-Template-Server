@@ -10,11 +10,15 @@ import { generateHtml } from '../templates/pdfTemplate.js';
 import { generateHtmlTemplate2 } from '../templates/template2.js';
 import { generateHtmlTemplate3 } from '../templates/template3.js';
 import { generateHtmlTemplate4 } from '../templates/template4.js';
+import { generateHtmlTemplate5 } from '../templates/template5.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Static pages appended unchanged after Template 4's generated pages
-const TEMPLATE4_APPENDIX_PATH = join(__dirname, '..', 'templates', 'template4-appendix.pdf');
+// Static PDFs appended unchanged after a template's generated pages
+const APPENDIX_PATHS = {
+  'template-4': join(__dirname, '..', 'templates', 'template4-appendix.pdf'),
+  'template-5': join(__dirname, '..', 'templates', 'template5-appendix.pdf'),
+};
 
 async function appendPdf(pdfBytes, appendixPath) {
   const doc = await PDFDocument.load(pdfBytes);
@@ -51,6 +55,8 @@ export async function generatePdf(formData) {
     ? generateHtmlTemplate3(formData)
     : templateId === 'template-4'
     ? generateHtmlTemplate4(formData)
+    : templateId === 'template-5'
+    ? generateHtmlTemplate5(formData)
     : generateHtml(formData);
   const b = await getBrowser();
   const page = await b.newPage();
@@ -140,8 +146,8 @@ export async function generatePdf(formData) {
 
   await page.close();
 
-  if (templateId === 'template-4') {
-    pdfBytes = await appendPdf(pdfBytes, TEMPLATE4_APPENDIX_PATH);
+  if (APPENDIX_PATHS[templateId]) {
+    pdfBytes = await appendPdf(pdfBytes, APPENDIX_PATHS[templateId]);
   }
 
   const filename = `completed_${uuidv4()}.pdf`;
