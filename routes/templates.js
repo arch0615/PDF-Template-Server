@@ -30,7 +30,7 @@ const templates = [
   {
     id: 'template-5',
     name: 'Template 5',
-    description: 'Nationwide Waste & Recycling service agreement form with contract wording.',
+    description: 'HPK Recycling Limited service agreement form with contract wording.',
     pages: 7,
   },
 ];
